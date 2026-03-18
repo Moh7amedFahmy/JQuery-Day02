@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lab 2 - Tasks 1, 3 & 4</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="scripts/jquery-ui.css" />
+
+    <script src="jquery-4.0.0.js"></script>
+    <script src="scripts/jQ.js"></script>
+    <script src="scripts/jquery-ui.js"></script>
+
+    <style>
+      body {
+        margin: 30px;
+      }
+
+      #info-box {
+        border: 2px solid #0056b3;
+        padding: 15px;
+        background-color: #e9f2fb;
+        width: 400px;
+        font-size: 16px;
+        font-weight: bold;
+        margin-bottom: 40px;
+        border-radius: 5px;
+      }
+
+      .track {
+        position: relative;
+        width: 100%;
+        height: 100px;
+        border-bottom: 3px dashed #555;
+        margin-bottom: 50px;
+      }
+
+      #car {
+        position: absolute;
+        bottom: 0px;
+        left: 0px;
+        width: 150px;
+      }
+
+      #anim-box {
+        width: 100px;
+        height: 100px;
+        margin: 20px 0;
+      }
+
+      #black-hole {
+        width: 200px;
+        height: 200px;
+        margin: 20px;
+        float: right;
+      }
+
+      .junk {
+        width: 80px;
+        height: 80px;
+        margin: 10px;
+        display: inline-block;
+        cursor: grab;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>1. Moving Car Animation</h1>
+    <div id="info-box">
+      <p id="markup-display">
+        &lt;img src="images/12.gif" style="left: 0px" /&gt;
+      </p>
+    </div>
+    <div class="track">
+      <img id="car" src="images/12.gif" alt="Moving Car" style="left: 0px" />
+    </div>
+
+    <hr />
+
+    <h1>3. Scale & Rotate</h1>
+    <img id="anim-box" src="images/1.jpg" alt="Image 1" />
+    <br />
+    <button id="btn-animate">Animate</button>
+
+    <hr />
+
+    <h1>4. Draggable & Droppable (Black Hole)</h1>
+    <img id="black-hole" src="images/3.jpg" alt="Black Hole Image 3" />
+    <img class="junk" id="junk1" src="images/2.jpg" alt="Junk Image 2" />
+
+    <script>
+      $(document).ready(function () {
+        $("#car").animate(
+          { left: "500px" },
+          {
+            duration: 3000,
+            easing: "linear",
+            step: function (now) {
+              let currentLeft = Math.round(now);
+              $("#markup-display").text(
+                '<img src="images/12.gif" style="left: ' +
+                  currentLeft +
+                  'px" />',
+              );
+            },
+          },
+        );
+
+        $("#btn-animate").click(function () {
+          $({ deg: 0, scale: 1 }).animate(
+            { deg: 360, scale: 2 },
+            {
+              duration: 2000,
+              step: function () {
+                $("#anim-box").css({
+                  transform:
+                    "rotate(" + this.deg + "deg) scale(" + this.scale + ")",
+                });
+              },
+            },
+          );
+        });
+
+        $(".junk").draggable({
+          revert: "invalid",
+          cursor: "grabbing",
+        });
+
+        $("#black-hole").droppable({
+          accept: ".junk",
+          drop: function (event, ui) {
+            ui.draggable.hide("explode", { pieces: 16 }, 1000);
+          },
+        });
+      });
+    </script>
+  </body>
+</html>
